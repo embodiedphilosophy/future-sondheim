@@ -25,7 +25,10 @@ figure{margin:0;transform:rotate(-1.2deg)}
 figure.r{transform:rotate(1.4deg)}
 h1 em,h2 em{font-style:normal;background:var(--accent);color:var(--on-accent);padding:0 0.12em}
 .toc a{color:var(--ink);text-decoration:none}
-@media (max-width:520px){header .logo-mark{width:52px;height:34px}}
+header .hd>a{white-space:nowrap}
+@media (min-width:1101px){header .hd{flex-wrap:nowrap!important}header .hd nav{flex-wrap:nowrap!important;white-space:nowrap}}
+@media (max-width:1100px){header .hd>a.cta{order:2}header .hd nav{order:3;flex-basis:100%;border-top:1px solid var(--line-soft);padding-top:4px}}
+@media (max-width:560px){header .logo-mark{width:52px;height:34px}header .tagline{display:none}header .hd>a.cta{padding:10px 14px!important;font-size:14px!important}}
 .toc a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
 </style>
 </head>
@@ -34,21 +37,21 @@ h1 em,h2 em{font-style:normal;background:var(--accent);color:var(--on-accent);pa
 
 <!-- Masthead -->
 <header style="border-bottom: 2px solid var(--ink)">
-<div style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div class="hd" style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#" aria-label="The FSS Review, home" style="text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 14px">
 <svg class="logo-mark" width="72" height="47" viewBox="0 0 200 130" role="img" aria-label="Future Sondheim Society theatron mark" style="flex-shrink:0;display:block"><path d="M 60,110 A 40,40 0 0 1 140,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><path d="M 46,110 A 54,54 0 0 1 154,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><path d="M 32,110 A 68,68 0 0 1 168,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><path d="M 18,110 A 82,82 0 0 1 182,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><path d="M 4,110 A 96,96 0 0 1 196,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><line x1="128.6" y1="93.5" x2="187.8" y2="59.3" stroke="#E2E0DA" stroke-width="4"/><line x1="116.5" y1="81.4" x2="150.7" y2="22.2" stroke="#E2E0DA" stroke-width="4"/><line x1="100" y1="77" x2="100" y2="8" stroke="#E2E0DA" stroke-width="4"/><line x1="83.5" y1="81.4" x2="49.3" y2="22.2" stroke="#E2E0DA" stroke-width="4"/><line x1="71.4" y1="93.5" x2="12.2" y2="59.3" stroke="#E2E0DA" stroke-width="4"/><path d="M 74,110 A 26,26 0 0 1 126,110 Z" fill="#C8261C"/><rect x="56" y="118" width="88" height="9" fill="#0D0D0D"/></svg>
 <span style="display: flex; flex-direction: column; gap: 3px">
 <span style="font-family: var(--display); font-size: 24px; line-height: 1"><span style="font-family: var(--mono); font-size: 13px; letter-spacing: 1px; vertical-align: top; margin-right: 4px">The</span>FSS Review</span>
-<span style="font-size: 12px; letter-spacing: 0.08em; color: var(--muted)">A review for the theatre to come · from the Future Sondheim Society</span>
+<span class="tagline" style="font-size: 12px; letter-spacing: 0.08em; line-height: 1.4; color: var(--muted)">A review for the theatre to come<br>from the Future Sondheim Society</span>
 </span>
 </a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px">
 <a href="#issue" style="color: var(--ink); text-decoration: none; padding: 10px 0">Issue One</a>
-<a href="#believe" style="color: var(--ink); text-decoration: none; padding: 10px 0">What we believe</a>
-<a href="#write" style="color: var(--ink); text-decoration: none; padding: 10px 0">Write for us</a>
-<a href="#back" style="color: var(--ink); text-decoration: none; padding: 10px 0">Back the Review</a>
+<a href="#believe" style="color: var(--ink); text-decoration: none; padding: 10px 0">Mission</a>
+<a href="#write" style="color: var(--ink); text-decoration: none; padding: 10px 0">Submissions</a>
+<a href="#back" style="color: var(--ink); text-decoration: none; padding: 10px 0">Become a Patron</a>
 </nav>
-<a href="#subscribe" style="background: var(--accent); color: var(--on-accent); text-decoration: none; font-size: 15px; padding: 12px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Subscribe free</a>
+<a class="cta" href="#subscribe" style="background: var(--accent); color: var(--on-accent); text-decoration: none; font-size: 15px; padding: 12px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Subscribe free</a>
 </div>
 </header>
 
