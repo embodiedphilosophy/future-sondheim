@@ -25,10 +25,30 @@ figure{margin:0;transform:rotate(-1.2deg)}
 figure.r{transform:rotate(1.4deg)}
 h1 em,h2 em{font-style:normal;background:var(--accent);color:var(--on-accent);padding:0 0.12em}
 .toc a{color:var(--ink);text-decoration:none}
+header{position:relative}
+header .hd{flex-wrap:nowrap!important}
 header .hd>a{white-space:nowrap}
-@media (min-width:1101px){header .hd{flex-wrap:nowrap!important}header .hd nav{flex-wrap:nowrap!important;white-space:nowrap}}
-@media (max-width:1100px){header .hd>a.cta{order:2}header .hd nav{order:3;flex-basis:100%;border-top:1px solid var(--line-soft);padding-top:4px}}
-@media (max-width:560px){header .logo-mark{width:52px;height:34px}header .tagline{display:none}header .hd>a.cta{padding:10px 14px!important;font-size:14px!important}}
+header .hd nav{flex-wrap:nowrap!important;white-space:nowrap}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:none;border:2px solid var(--ink);cursor:pointer;flex-shrink:0}
+.burger span{display:block;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:1100px){
+.burger{display:inline-flex;order:3}
+header .hd>a.cta{order:2;margin-left:auto}
+header .hd>a:first-child{flex-shrink:1;min-width:0}
+header .hd nav{display:none!important;position:absolute;top:100%;left:0;right:0;z-index:50;background:var(--ground);border-bottom:2px solid var(--ink);flex-direction:column;gap:0!important;padding:4px 32px 12px}
+header .hd nav.open{display:flex!important}
+header .hd nav a{padding:14px 0!important;border-bottom:1px solid var(--line-soft);font-size:17px}
+header .hd nav a:last-child{border-bottom:0}}
+@media (max-width:560px){
+header .hd{padding:14px 18px!important;gap:10px!important}
+header .hd nav{padding:4px 18px 12px}
+header .logo-mark{width:52px;height:34px}
+header .tagline{display:none}
+header .hd>a.cta{padding:10px 12px!important;font-size:13px!important;min-height:44px}}
+@media (max-width:380px){header .hd>a:first-child>span>span:first-child{font-size:20px!important}header .logo-mark{width:44px;height:29px}}
 .toc a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
 </style>
 </head>
@@ -42,16 +62,17 @@ header .hd>a{white-space:nowrap}
 <svg class="logo-mark" width="72" height="47" viewBox="0 0 200 130" role="img" aria-label="Future Sondheim Society theatron mark" style="flex-shrink:0;display:block"><path d="M 60,110 A 40,40 0 0 1 140,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><path d="M 46,110 A 54,54 0 0 1 154,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><path d="M 32,110 A 68,68 0 0 1 168,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><path d="M 18,110 A 82,82 0 0 1 182,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><path d="M 4,110 A 96,96 0 0 1 196,110" fill="none" stroke="#0D0D0D" stroke-width="9"/><line x1="128.6" y1="93.5" x2="187.8" y2="59.3" stroke="#E2E0DA" stroke-width="4"/><line x1="116.5" y1="81.4" x2="150.7" y2="22.2" stroke="#E2E0DA" stroke-width="4"/><line x1="100" y1="77" x2="100" y2="8" stroke="#E2E0DA" stroke-width="4"/><line x1="83.5" y1="81.4" x2="49.3" y2="22.2" stroke="#E2E0DA" stroke-width="4"/><line x1="71.4" y1="93.5" x2="12.2" y2="59.3" stroke="#E2E0DA" stroke-width="4"/><path d="M 74,110 A 26,26 0 0 1 126,110 Z" fill="#C8261C"/><rect x="56" y="118" width="88" height="9" fill="#0D0D0D"/></svg>
 <span style="display: flex; flex-direction: column; gap: 3px">
 <span style="font-family: var(--display); font-size: 24px; line-height: 1"><span style="font-family: var(--mono); font-size: 13px; letter-spacing: 1px; vertical-align: top; margin-right: 4px">The</span>FSS Review</span>
-<span class="tagline" style="font-size: 12px; letter-spacing: 0.08em; line-height: 1.4; color: var(--muted)">A review for the theatre to come<br>from the Future Sondheim Society</span>
+<span class="tagline" style="font-size: 12px; letter-spacing: 0.08em; line-height: 1.4; color: var(--muted)">Essays for the theatre to come<br>from the Future Stage Society</span>
 </span>
 </a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px">
+<nav id="mainnav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px">
 <a href="#issue" style="color: var(--ink); text-decoration: none; padding: 10px 0">Issue One</a>
-<a href="#believe" style="color: var(--ink); text-decoration: none; padding: 10px 0">Mission</a>
-<a href="#write" style="color: var(--ink); text-decoration: none; padding: 10px 0">Submissions</a>
-<a href="#back" style="color: var(--ink); text-decoration: none; padding: 10px 0">Become a Patron</a>
+<a href="#believe" style="color: var(--ink); text-decoration: none; padding: 10px 0">About</a>
+<a href="#write" style="color: var(--ink); text-decoration: none; padding: 10px 0">Write for us</a>
+<a href="#back" style="color: var(--ink); text-decoration: none; padding: 10px 0">Support the Review</a>
 </nav>
-<a class="cta" href="#subscribe" style="background: var(--accent); color: var(--on-accent); text-decoration: none; font-size: 15px; padding: 12px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Subscribe free</a>
+<a class="cta" href="#subscribe" style="background: var(--accent); color: var(--on-accent); text-decoration: none; font-size: 15px; padding: 12px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Subscribe (free)</a>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
 </div>
 </header>
 
@@ -59,11 +80,11 @@ header .hd>a{white-space:nowrap}
 <section style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 26px">
 <div class="eyebrow" style="color: var(--accent)">Issue One · [Season 2027]</div>
-<h1 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(46px, 6vw, 86px); line-height: 1.02; letter-spacing: -0.01em">Theatre is a form of <em>inquiry.</em></h1>
-<p style="margin: 0; max-width: 34rem; font-size: 19px">Essays that take a play as the occasion for thinking about what theatre is for, why we make it, and what it could become. Caught between the market on one side and the sermon on the other, theatre needs new ideas. The Review is where we start looking for them.</p>
+<h1 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(46px, 6vw, 86px); line-height: 1.02; letter-spacing: -0.01em">A play starts a thought. Our essays <em>follow it.</em></h1>
+<p style="margin: 0; max-width: 34rem; font-size: 19px">Each essay begins with a play and goes after an idea it inspires. Sometimes that’s what the play was saying. Sometimes it’s what the play set loose in one particular mind. We want essays shaped by the person writing them, and the theatre is where we start.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#issue" style="background: var(--ink); color: var(--ground); text-decoration: none; padding: 14px 24px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Read Issue One</a>
-<a href="#believe" style="border: 2px solid var(--ink); color: var(--ink); text-decoration: none; padding: 12px 22px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">What we believe</a>
+<a href="#believe" style="border: 2px solid var(--ink); color: var(--ink); text-decoration: none; padding: 12px 22px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">About the Review</a>
 </div>
 </div>
 <figure class="r">
@@ -76,16 +97,16 @@ header .hd>a{white-space:nowrap}
 <section id="believe" style="background: var(--dark); color: var(--on-dark)">
 <div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<div class="eyebrow" style="color: var(--hi)">What we believe</div>
-<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.05">Answerable to neither the market nor the <em>sermon.</em></h2>
-<p style="margin: 0; color: var(--muted-dark)">Commercial theatre makes art answer to its investors. Didactic theatre makes it answer to a message. Either way the play becomes a means to something else. We want to recover what theatre can do when it answers only to the questions it raises.</p>
+<div class="eyebrow" style="color: var(--hi)">What we propose</div>
+<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.05">Plays shouldn’t have to answer to investors or <em>ideology.</em></h2>
+<p style="margin: 0; color: var(--muted-dark)">Commercial theatre has to make its money back. Didactic theatre has to make its point. Either way, the play ends up serving something outside itself. We want plays that are free to pursue the questions they open up about how people live, without a box-office target or an axe to grind.</p>
 </div>
 <ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-dark)">
-<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">I</span><span><strong style="color: var(--on-dark)">Theatre is inquiry.</strong> <span style="color: var(--muted-dark)">It investigates what it is to be human, and does so in ways an argument cannot.</span></span></li>
-<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">II</span><span><strong style="color: var(--on-dark)">A message is not a meaning.</strong> <span style="color: var(--muted-dark)">Art reduced to instruction fails as art, whatever it instructs.</span></span></li>
-<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">III</span><span><strong style="color: var(--on-dark)">We are here to learn.</strong> <span style="color: var(--muted-dark)">We don’t arrive with a doctrine. We read widely, across centuries and cultures, as students rather than authorities, and we’re glad to be surprised.</span></span></li>
-<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">IV</span><span><strong style="color: var(--on-dark)">The point is what comes next.</strong> <span style="color: var(--muted-dark)">We look back only to push forward, towards a new account of what theatre does, what works on stage, and why we keep making it at all.</span></span></li>
-<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">V</span><span><strong style="color: var(--on-dark)">Paid for by readers.</strong> <span style="color: var(--muted-dark)">No single patron. The Review answers to the people who read it.</span></span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">I</span><span><strong style="color: var(--on-dark)">Theatre thinks.</strong> <span style="color: var(--muted-dark)">A good production can work something out about people that an essay can’t necessarily touch. We want to explore the unique sensations of theatre.</span></span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">II</span><span><strong style="color: var(--on-dark)">A message isn’t reducible to meaning.</strong> <span style="color: var(--muted-dark)">Art that exists to reflect a popular ideology is often not good as art, however valid the message may be.</span></span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">III</span><span><strong style="color: var(--on-dark)">We’re here to learn.</strong> <span style="color: var(--muted-dark)">We don’t have a doctrine. We read across centuries and traditions, as students, and we like a spirit of debate that might convince us we’re wrong.</span></span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">IV</span><span><strong style="color: var(--on-dark)">We look back to go forward.</strong> <span style="color: var(--muted-dark)">Old theories of drama interest us for what they can tell us about the present and the future of theatre.</span></span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-dark)"><span style="font-family: var(--display); font-size: 26px; color: var(--hi)">V</span><span><strong style="color: var(--on-dark)">Readers pay for it.</strong> <span style="color: var(--muted-dark)">There’s no single patron. The Review answers to the people who read it.</span></span></li>
 </ol>
 </div>
 </section>
@@ -109,7 +130,7 @@ header .hd>a{white-space:nowrap}
 <a href="#" style="display: flex; flex-direction: column; gap: 16px">
 <span class="eyebrow" style="color: var(--accent)">Lead essay</span>
 <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08">Why does a play move us?</h3>
-<p style="margin: 0; color: var(--muted)">An old answer for a new theatre. Indian theorists of rasa argued that drama exists for a shared experience, neither a lesson nor a distraction. What would theatre look like if we built it around that idea now?</p>
+<p style="margin: 0; color: var(--muted)">Indian theorists of rasa thought drama existed to give an audience a feeling it could share. It’s an old idea. We think it could change how new theatre gets made.</p>
 <span style="font-size: 14px">[Author] · [Reading time]</span>
 </a>
 </article>
@@ -119,36 +140,36 @@ header .hd>a{white-space:nowrap}
 <article class="toc"><a href="#" style="display: flex; flex-direction: column; gap: 12px">
 <figure class="r"><div class="ph" style="height: 220px"><img loading="lazy" src="images/09-roxy.jpg" alt="Newspaper photograph of an ornate proscenium"></div></figure>
 <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Criticism</span>
-<h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15">The controversy as text</h3>
-<p style="margin: 0; font-size: 15px; color: var(--muted)">Reading the argument around a production rather than the production alone.</p>
+<h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15">The controversy as a site of inquiry</h3>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">When a production causes a controversy, the controversy is worth reviewing as a production itself.</p>
 <span style="font-size: 13px">[Author]</span>
 </a></article>
 <article class="toc"><a href="#" style="display: flex; flex-direction: column; gap: 12px">
 <figure><div class="ph" style="height: 220px"><img loading="lazy" src="images/06-ensemble.jpg" alt="A large ensemble with arms raised on a bare stage set"></div></figure>
 <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Manifesto</span>
 <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15">Notes towards a new theatre</h3>
-<p style="margin: 0; font-size: 15px; color: var(--muted)">What actually works on stage, and why? A first attempt at an answer, open to argument.</p>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">What actually works on stage, and why? A first attempt, open to argument.</p>
 <span style="font-size: 13px">[Author]</span>
 </a></article>
 <article class="toc"><a href="#" style="display: flex; flex-direction: column; gap: 12px">
 <figure class="r"><div class="ph" style="height: 220px"><img loading="lazy" src="images/04-company-curtain.jpg" alt="A musical comedy company posed on stage, 1917"></div></figure>
 <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">The musical</span>
-<h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15">The thinking song</h3>
-<p style="margin: 0; font-size: 15px; color: var(--muted)">Sondheim and the idea that a lyric can carry a mind changing in real time.</p>
+<h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15">Thinking through song</h3>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">Sondheim as an example, and the lyrics that let you watch a character change their mind.</p>
 <span style="font-size: 13px">[Author]</span>
 </a></article>
 <article class="toc"><a href="#" style="display: flex; flex-direction: column; gap: 12px">
 <figure><div class="ph" style="height: 220px"><img loading="lazy" src="images/07-paramount-architect.jpg" alt="The draped proscenium of a grand 1920s theatre"></div></figure>
 <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Money &amp; the stage</span>
 <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15">Who pays for the stage?</h3>
-<p style="margin: 0; font-size: 15px; color: var(--muted)">What large investment does to new work, and what small money might do instead.</p>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">What big investors do to new work, and what lots of small money could do instead.</p>
 <span style="font-size: 13px">[Author]</span>
 </a></article>
 <article class="toc"><a href="#" style="display: flex; flex-direction: column; gap: 12px">
 <figure class="r"><div class="ph" style="height: 220px"><img loading="lazy" src="images/05-masks-relief.jpg" alt="Marble relief of tragic and comic theatre masks"></div></figure>
 <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Dialogue</span>
 <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15">A philosopher and a playwright on tragedy</h3>
-<p style="margin: 0; font-size: 15px; color: var(--muted)">Can a contemporary play still be a tragedy, and does it need to be?</p>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">Can a play written now still be a tragedy? Does it need to be?</p>
 <span style="font-size: 13px">[Author] &amp; [Author]</span>
 </a></article>
 </div>
@@ -159,11 +180,11 @@ header .hd>a{white-space:nowrap}
 <div style="max-width: 1280px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div class="eyebrow" style="color: var(--accent)">How we write</div>
-<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08">The essay begins in the theatre and goes wherever the thinking goes.</h2>
+<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08">We start at the theatre. We don’t always stay there.</h2>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px; color: var(--muted)">
-<p style="margin: 0">We publish long-form criticism that thinks through plays: a theme raised by a production, followed through film, television, philosophy and history. Sometimes that means an old idea; more often it means a new question.</p>
-<p style="margin: 0">We treat controversies as cultural events to understand, not cases to prosecute. We criticise preachiness from any direction, and we commission writers from every tradition, including the ones we argue with.</p>
+<p style="margin: 0">We publish long-form essays and cultural criticism. An essay might begin with one production and take in a film, a TV series, a philosopher or a stretch of history to make its point.</p>
+<p style="margin: 0">When a show causes a controversy, we try to understand it before we judge it. We’re wary of preaching from any particular worldview, and we commission writers we disagree with.</p>
 </div>
 </div>
 </section>
@@ -176,9 +197,9 @@ header .hd>a{white-space:nowrap}
 </figure>
 <div style="display: flex; flex-direction: column; gap: 18px">
 <div class="eyebrow" style="color: var(--accent)">Write for the Review</div>
-<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.06">Send us the essay no one else would print.</h2>
-<p style="margin: 0; color: var(--muted)">You don’t need a classical education. You need a question about theatre you can’t stop thinking about. We want critics, makers, philosophers and audiences, from any tradition. Pitch an essay, a dialogue, or a review that argues. We pay contributors [£X per essay].</p>
-<a href="#" style="align-self: flex-start; background: var(--ink); color: var(--ground); text-decoration: none; padding: 14px 24px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Pitching guidelines</a>
+<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.06">Pitch us the essay you’ve been wanting to write.</h2>
+<p style="margin: 0; color: var(--muted)">You don’t need a classical education, just a question about theatre you can’t get out of your head. We want to hear from critics, theatre-makers, philosophers and people who simply go to a lot of plays. Pitch an essay, a dialogue or a review with an argument in it. We pay [£X per essay].</p>
+<a href="#" style="align-self: flex-start; background: var(--ink); color: var(--ground); text-decoration: none; padding: 14px 24px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">How to pitch</a>
 </div>
 </section>
 
@@ -186,8 +207,8 @@ header .hd>a{white-space:nowrap}
 <section id="back" style="background: var(--accent); color: var(--on-accent)">
 <div style="max-width: 1280px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.05">Taking big money out of theatre starts here.</h2>
-<p style="margin: 0; max-width: 34rem">The Review is free to read and paid for by its readers. Small regular gifts fund contributors’ fees, and no single backer may fund more than [5%] of the Review. That is how a publication stays answerable to its readers.</p>
+<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.05">Help take the big money out of theatre.</h2>
+<p style="margin: 0; max-width: 34rem">The Review is free to read. Readers fund it in small monthly amounts, which go to contributors’ fees, and no single backer can give more than [5%] of our income. That keeps us answerable to readers and nobody else.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
@@ -195,7 +216,7 @@ header .hd>a{white-space:nowrap}
 <a href="#" style="border: 2px solid var(--on-accent); color: var(--on-accent); text-decoration: none; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: var(--display); font-size: 30px">£10</span><span style="font-size: 14px">a month</span></a>
 <a href="#" style="border: 2px solid var(--on-accent); color: var(--on-accent); text-decoration: none; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: var(--display); font-size: 30px">£25</span><span style="font-size: 14px">a month</span></a>
 </div>
-<p style="margin: 0; font-size: 14px">Backers receive the printed annual edition and invitations to readings.</p>
+<p style="margin: 0; font-size: 14px">Backers get the printed annual edition and invitations to readings.</p>
 </div>
 </div>
 </section>
@@ -204,26 +225,26 @@ header .hd>a{white-space:nowrap}
 <section style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; margin-bottom: 48px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div class="eyebrow" style="color: var(--accent)">In time</div>
-<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.06">The Review is the first room of a larger house.</h2>
+<div class="eyebrow" style="color: var(--accent)">Later</div>
+<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.06">The Review comes first.</h2>
 </div>
-<p style="margin: 0; color: var(--muted)">The Future Sondheim Society exists to create the conditions in which extraordinary new theatre can emerge. If the Review finds its readers, these are the rooms we hope to open next. We’ll open them only when they can be done well.</p>
+<p style="margin: 0; color: var(--muted)">The Future Sondheim Society wants to help make new theatre worth making, and the Review is where we start. If it finds readers, we’d like to do more. We’ll take each step only when we can do it properly.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
 <div style="border-top: 2px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted)">Next</span>
 <h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px">Salons</h3>
-<p style="margin: 0; font-size: 15px; color: var(--muted)">Readings and conversations around a long table, where the Review’s writers meet its readers.</p>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">Readings and talks around a long table, where writers and readers meet.</p>
 </div>
 <div style="border-top: 2px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted)">Later</span>
-<h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px">A laboratory for new work</h3>
-<p style="margin: 0; font-size: 15px; color: var(--muted)">Commissioning playwrights and composers, funded by many small backers rather than a few large investors.</p>
+<h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px">A workshop for new plays</h3>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">Commissions for playwrights and composers, paid for by many small backers instead of a few big investors.</p>
 </div>
 <div style="border-top: 2px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted)">One day</span>
-<h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px">A festival of theatre and ideas</h3>
-<p style="margin: 0; font-size: 15px; color: var(--muted)">New work and philosophy in one room, gathered around a single question.</p>
+<h3 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px">A festival</h3>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">New plays and philosophy in the same room, around one question.</p>
 </div>
 </div>
 </section>
@@ -232,14 +253,14 @@ header .hd>a{white-space:nowrap}
 <section id="subscribe" style="background: var(--dark); color: var(--on-dark)">
 <div style="max-width: 1280px; margin: 0 auto; padding: 80px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08">Get the Review by post. The email kind.</h2>
-<p style="margin: 0; color: var(--muted-dark)">New essays as they’re published, and nothing else.</p>
+<h2 style="margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08">Get new essays by email.</h2>
+<p style="margin: 0; color: var(--muted-dark)">We’ll write when there’s something new to read. That’s all.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <label for="rev-email" style="font-size: 15px">Email address</label>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <input id="rev-email" type="email" placeholder="you@example.com" style="flex: 1 1 240px; min-height: 52px; padding: 0 16px; border: 2px solid var(--on-dark); background: transparent; color: var(--on-dark); font-family: inherit; font-size: 16px">
-<button type="button" style="min-height: 52px; padding: 0 26px; background: var(--accent); color: var(--on-accent); border: 0; font-family: inherit; font-size: 16px; cursor: pointer">Subscribe free</button>
+<button type="button" style="min-height: 52px; padding: 0 26px; background: var(--accent); color: var(--on-accent); border: 0; font-family: inherit; font-size: 16px; cursor: pointer">Subscribe (free)</button>
 </div>
 </div>
 </div>
@@ -250,12 +271,12 @@ header .hd>a{white-space:nowrap}
 <div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span style="display: flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 20px; color: var(--on-dark)"><svg class="logo-mark" width="56" height="36" viewBox="0 0 200 130" role="img" aria-label="Future Sondheim Society theatron mark" style="flex-shrink:0;display:block"><path d="M 60,110 A 40,40 0 0 1 140,110" fill="none" stroke="#E2E0DA" stroke-width="9"/><path d="M 46,110 A 54,54 0 0 1 154,110" fill="none" stroke="#E2E0DA" stroke-width="9"/><path d="M 32,110 A 68,68 0 0 1 168,110" fill="none" stroke="#E2E0DA" stroke-width="9"/><path d="M 18,110 A 82,82 0 0 1 182,110" fill="none" stroke="#E2E0DA" stroke-width="9"/><path d="M 4,110 A 96,96 0 0 1 196,110" fill="none" stroke="#E2E0DA" stroke-width="9"/><line x1="128.6" y1="93.5" x2="187.8" y2="59.3" stroke="#0D0D0D" stroke-width="4"/><line x1="116.5" y1="81.4" x2="150.7" y2="22.2" stroke="#0D0D0D" stroke-width="4"/><line x1="100" y1="77" x2="100" y2="8" stroke="#0D0D0D" stroke-width="4"/><line x1="83.5" y1="81.4" x2="49.3" y2="22.2" stroke="#0D0D0D" stroke-width="4"/><line x1="71.4" y1="93.5" x2="12.2" y2="59.3" stroke="#0D0D0D" stroke-width="4"/><path d="M 74,110 A 26,26 0 0 1 126,110 Z" fill="#C8261C"/><rect x="56" y="118" width="88" height="9" fill="#E2E0DA"/></svg><span><span style="font-family: var(--mono); font-size: 12px; letter-spacing: 1px; vertical-align: top; margin-right: 4px">The</span>FSS Review</span></span>
-<span>Theatre answerable to neither the market nor the sermon.</span>
+<span>Answerable to neither the market nor the sermon.</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
 <a href="#" style="color: var(--muted-dark)">About the Society</a>
-<a href="#" style="color: var(--muted-dark)">Pitching guidelines</a>
-<a href="#" style="color: var(--muted-dark)">Funding principles</a>
+<a href="#" style="color: var(--muted-dark)">How to pitch</a>
+<a href="#" style="color: var(--muted-dark)">How we’re funded</a>
 <a href="#" style="color: var(--muted-dark)">[EMAIL]</a>
 </div>
 </div>
@@ -263,5 +284,9 @@ header .hd>a{white-space:nowrap}
 </footer>
 
 </div>
+<script>
+document.addEventListener('click',function(e){var n=document.getElementById('mainnav'),b=document.querySelector('.burger');if(!n||!b)return;if(e.target.closest('.burger')){b.setAttribute('aria-expanded',n.classList.toggle('open'))}else if(e.target.closest('#mainnav a')||!e.target.closest('header')){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var n=document.getElementById('mainnav'),b=document.querySelector('.burger');if(n&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}}});
+</script>
 </body>
 </html>
